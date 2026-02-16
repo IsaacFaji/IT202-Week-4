@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UCID Validation Form</title>
+
+    <script>
+        function validateUCID(event) {
+            event.preventDefault();
+
+            let ucidInput = document.getElementById("ucid").value.trim();
+
+            let pattern = /^[A-Za-z]+[0-9]{0,3}$/;
+
+            let validUCIDs = ["abc123", "john1", "iof", "smith99"];
+
+            if (!pattern.test(ucidInput)) {
+                alert("UCID DOES NOT CONFORM TO VALID FORMAT");
+            } 
+            else if (validUCIDs.includes(ucidInput.toLowerCase())) {
+                alert("VALID UCID FORMAT AND UCID FOUND");
+            } 
+            else {
+                alert("VALID UCID FORMAT BUT INVALID UCID");
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <h2>UCID Validation Form</h2>
+
+    <form onsubmit="validateUCID(event)">
+        <input 
+            type="text"
+            id="ucid"
+            name="ucid"
+            placeholder="Enter your UCID"
+            title="UCID must be letters followed by 0 to 3 digits (example: abc123 or john)"
+        >
+        <br><br>
+        <input type="submit" value="Submit">
+    </form>
+
+</body>
+</html>
